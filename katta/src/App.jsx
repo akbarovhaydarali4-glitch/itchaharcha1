@@ -366,8 +366,8 @@ export default function App() {
             <h2
               style={{
                 ...styles.landingTitle,
+                fontSize: isSmallMobile ? "clamp(18px, 5.5vw, 24px)" : isMobile ? "clamp(20px, 5vw, 28px)" : styles.landingTitle.fontSize,
                 whiteSpace: "normal",
-                fontSize: isSmallMobile ? "clamp(20px, 6.5vw, 28px)" : styles.landingTitle.fontSize,
               }}
             >
               Foydalanuvchi rolini tanlang
@@ -415,8 +415,8 @@ export default function App() {
               <h2
                 style={{
                   ...styles.rolePanelTitle,
+                  fontSize: isSmallMobile ? "clamp(18px, 5.5vw, 24px)" : isMobile ? "clamp(20px, 5vw, 28px)" : isTablet ? "clamp(22px, 3.5vw, 34px)" : styles.rolePanelTitle.fontSize,
                   whiteSpace: "normal",
-                  fontSize: isSmallMobile ? "clamp(22px, 7.2vw, 34px)" : styles.rolePanelTitle.fontSize,
                 }}
               >
                 Foydalanuvchi rolini tanlang
@@ -456,8 +456,8 @@ export default function App() {
                 <h2
                   style={{
                     ...styles.title,
+                    fontSize: isSmallMobile ? "clamp(20px, 7vw, 28px)" : isMobile ? "clamp(22px, 6vw, 32px)" : styles.title.fontSize,
                     whiteSpace: "normal",
-                    fontSize: isSmallMobile ? "clamp(22px, 8vw, 32px)" : styles.title.fontSize,
                   }}
                 >
                   Ro'yxatdan o'tish
@@ -519,6 +519,7 @@ export default function App() {
                           borderRight: isSmallMobile ? "none" : styles.prefix.borderRight,
                           borderBottom: isSmallMobile ? "1px solid #e2e8f0" : "none",
                           justifyContent: isSmallMobile ? "flex-start" : "center",
+                          boxSizing: "border-box",
                         }}
                       >
                         uz +998
@@ -528,7 +529,7 @@ export default function App() {
                         value={formattedPhone}
                         onChange={(e) => onPhoneChange(e.target.value)}
                         placeholder="__ ___ __ __"
-                        style={styles.input}
+                        style={{ ...styles.input, boxSizing: "border-box" }}
                       />
                     </div>
                     <div
@@ -582,7 +583,7 @@ export default function App() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="example@email.com"
-                        style={styles.input}
+                        style={{ ...styles.input, boxSizing: "border-box" }}
                       />
                     </div>
                   </>
@@ -605,6 +606,7 @@ export default function App() {
                     minHeight: isSmallMobile ? 44 : styles.socialBtn.height,
                     height: "auto",
                     padding: isSmallMobile ? "10px 12px" : styles.socialBtn.padding,
+                    boxSizing: "border-box",
                   }}
                 >
                   <span style={styles.socialBtnIcon}><GoogleIcon /></span> Google
@@ -617,6 +619,7 @@ export default function App() {
                         minHeight: isSmallMobile ? 44 : styles.socialBtn.height,
                         height: "auto",
                         padding: isSmallMobile ? "10px 12px" : styles.socialBtn.padding,
+                        boxSizing: "border-box",
                       }}
                     >
                       <span style={styles.socialBtnIcon}><FaceIdIcon /></span> Face ID
@@ -627,6 +630,7 @@ export default function App() {
                         minHeight: isSmallMobile ? 44 : styles.socialBtn.height,
                         height: "auto",
                         padding: isSmallMobile ? "10px 12px" : styles.socialBtn.padding,
+                        boxSizing: "border-box",
                       }}
                     >
                       <span style={styles.socialBtnIcon}><OneIdIcon /></span> OneID
@@ -647,6 +651,7 @@ export default function App() {
                         minHeight: isSmallMobile ? 42 : styles.identityBtn.height,
                         height: "auto",
                         padding: isSmallMobile ? "10px 12px" : styles.identityBtn.padding,
+                        boxSizing: "border-box",
                       }}
                     >
                       <span style={styles.socialBtnIcon}>
@@ -660,6 +665,7 @@ export default function App() {
                         minHeight: isSmallMobile ? 42 : styles.identityBtn.height,
                         height: "auto",
                         padding: isSmallMobile ? "10px 12px" : styles.identityBtn.padding,
+                        boxSizing: "border-box",
                       }}
                     >
                       <span style={styles.socialBtnIcon}>
@@ -673,6 +679,7 @@ export default function App() {
                         minHeight: isSmallMobile ? 42 : styles.identityBtn.height,
                         height: "auto",
                         padding: isSmallMobile ? "10px 12px" : styles.identityBtn.padding,
+                        boxSizing: "border-box",
                       }}
                     >
                       <span style={styles.socialBtnIcon}>
@@ -698,7 +705,7 @@ export default function App() {
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                   placeholder="------"
                   maxLength={6}
-                  style={{ ...styles.otpInput }}
+                  style={{ ...styles.otpInput, boxSizing: "border-box" }}
                 />
                 {msg && (
                   <p style={{ ...styles.feedback, ...(msgType === "success" ? styles.feedbackSuccess : styles.feedbackError) }}>
@@ -784,9 +791,12 @@ const styles = {
   page: {
     minHeight: "100vh",
     display: "grid",
-    gridTemplateRows: "70px 1fr 180px",
+    // ✅ FIX 1: "70px 1fr 180px" o'rniga "auto 1fr auto" — footer/header kontent uzunligiga moslashadi
+    gridTemplateRows: "auto 1fr auto",
     background: "#f3f6fb",
     fontFamily: "Inter, Arial, sans-serif",
+    // ✅ FIX 2: global box-sizing — input/prefix tashqariga chiqmaydi
+    boxSizing: "border-box",
   },
   header: {
     height: 70,
@@ -796,6 +806,9 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     padding: "0 20px",
+    // ✅ FIX 3: header overflow bo'lmasin
+    boxSizing: "border-box",
+    width: "100%",
   },
   logoWrap: {
     display: "flex",
@@ -812,6 +825,7 @@ const styles = {
     placeItems: "center",
     fontWeight: 700,
     fontSize: 15,
+    flexShrink: 0,
   },
   logoTitle: {
     fontWeight: 800,
@@ -849,31 +863,41 @@ const styles = {
     borderRadius: 7,
     height: 36,
     padding: "0 20px",
+    flexShrink: 0,
   },
   content: {
     display: "grid",
     placeItems: "center",
     padding: "6px 20px 28px",
+    // ✅ FIX 4: content o'z kengligidan oshib ketmasin
+    boxSizing: "border-box",
+    width: "100%",
+    // ✅ FIX 5: kichik ekranda content yuqoridan boshlansin, markazda qolmasin
+    alignItems: "start",
+    paddingTop: 16,
   },
   landingCard: {
     width: "100%",
     maxWidth: 560,
-    minHeight: 230,
+    // ✅ FIX 6: minHeight olib tashlandi — kontent uzunligiga qarab o'ssin
     background: "#f7f8fa",
     border: "1px solid #e2e6ec",
     borderRadius: 14,
     padding: "18px 16px",
     boxShadow: "none",
+    boxSizing: "border-box",
   },
   landingTitle: {
     margin: "0 0 20px",
     textAlign: "center",
-    fontSize: "clamp(24px, 4.2vw, 32px)",
+    fontSize: "clamp(20px, 4.2vw, 32px)",
     fontWeight: 800,
     color: "#0a2e52",
     letterSpacing: "-0.02em",
     lineHeight: 1.1,
-    whiteSpace: "nowrap",
+    // ✅ FIX 7: "nowrap" olib tashlandi — matn wrap bo'lsin
+    whiteSpace: "normal",
+    wordBreak: "keep-all",
   },
   landingRoleList: {
     display: "grid",
@@ -891,6 +915,7 @@ const styles = {
     justifyContent: "space-between",
     cursor: "pointer",
     lineHeight: 1.25,
+    boxSizing: "border-box",
   },
   landingRoleBtnLeft: {
     display: "flex",
@@ -909,15 +934,21 @@ const styles = {
     display: "grid",
     gridTemplateColumns: "0.74fr 1.26fr",
     overflow: "hidden",
-    minHeight: 560,
+    // ✅ FIX 8: minHeight fixed emas — auto bo'lsin, kontent uzunligiga qarab o'ssin
+    minHeight: "auto",
     boxShadow: "0 2px 10px rgba(17, 24, 39, 0.04)",
+    boxSizing: "border-box",
   },
   rolePanel: {
     padding: "30px 24px",
     borderRight: "1px solid #d9dee7",
+    boxSizing: "border-box",
   },
   formPanel: {
     padding: "24px 24px 22px",
+    boxSizing: "border-box",
+    // ✅ FIX 9: formPanel scroll bo'lmasin, o'z ichida kontent sig'sin
+    overflowY: "auto",
   },
   formTitleRow: {
     display: "flex",
@@ -938,26 +969,31 @@ const styles = {
     left: 0,
     top: "50%",
     transform: "translateY(-50%)",
+    flexShrink: 0,
   },
   title: {
     margin: 0,
-    fontSize: "clamp(24px, 4.8vw, 40px)",
+    // ✅ FIX 10: clamp pastki chegarasi kichikroq — kichik ekranda sig'adi
+    fontSize: "clamp(20px, 4.8vw, 40px)",
     fontWeight: 800,
     color: "#10243b",
     letterSpacing: "-0.02em",
     lineHeight: 1.1,
-    whiteSpace: "nowrap",
+    // ✅ FIX 11: "nowrap" olib tashlandi
+    whiteSpace: "normal",
     textAlign: "center",
     width: "100%",
   },
   rolePanelTitle: {
     margin: "0 0 18px",
-    fontSize: "clamp(28px, 3vw, 44px)",
+    // ✅ FIX 12: clamp pastki chegarasi kichikroq
+    fontSize: "clamp(20px, 3vw, 44px)",
     fontWeight: 800,
     color: "#10243b",
     letterSpacing: "-0.01em",
     lineHeight: 1.12,
-    whiteSpace: "nowrap",
+    // ✅ FIX 13: "nowrap" olib tashlandi
+    whiteSpace: "normal",
     textAlign: "center",
   },
   roleBtn: {
@@ -973,6 +1009,7 @@ const styles = {
     justifyContent: "space-between",
     cursor: "pointer",
     transition: "all 0.2s ease",
+    boxSizing: "border-box",
   },
   roleBtnActive: {
     border: "1px solid #c7e7ef",
@@ -1011,6 +1048,7 @@ const styles = {
     padding: 4,
     gap: 4,
     marginBottom: 16,
+    boxSizing: "border-box",
   },
   tabBtn: {
     border: "none",
@@ -1025,6 +1063,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
+    boxSizing: "border-box",
   },
   tabActive: {
     background: "#fff",
@@ -1045,6 +1084,8 @@ const styles = {
     overflow: "hidden",
     marginBottom: 12,
     background: "#fff",
+    boxSizing: "border-box",
+    width: "100%",
   },
   prefix: {
     minWidth: 104,
@@ -1057,6 +1098,8 @@ const styles = {
     color: "#334155",
     fontSize: 15,
     gap: 6,
+    flexShrink: 0,
+    boxSizing: "border-box",
   },
   input: {
     width: "100%",
@@ -1066,6 +1109,9 @@ const styles = {
     height: 48,
     fontSize: 16,
     background: "transparent",
+    // ✅ FIX 14: input container tashqariga chiqmasin
+    minWidth: 0,
+    boxSizing: "border-box",
   },
   primaryBtn: {
     width: "100%",
@@ -1078,6 +1124,7 @@ const styles = {
     fontWeight: 700,
     cursor: "pointer",
     marginTop: 8,
+    boxSizing: "border-box",
   },
   feedback: {
     margin: "8px 0 0",
@@ -1085,6 +1132,8 @@ const styles = {
     lineHeight: 1.4,
     borderRadius: 8,
     padding: "7px 10px",
+    boxSizing: "border-box",
+    width: "100%",
   },
   feedbackError: {
     color: "#b42318",
@@ -1101,6 +1150,8 @@ const styles = {
     color: "#334155",
     marginBottom: 12,
     fontSize: 14,
+    // ✅ FIX 15: uzun email/telefon wrap bo'lsin
+    wordBreak: "break-all",
   },
   otpInput: {
     width: "100%",
@@ -1111,6 +1162,8 @@ const styles = {
     textAlign: "center",
     letterSpacing: 6,
     marginBottom: 8,
+    // ✅ FIX 16: box-sizing qo'shildi — padding width dan tashqariga chiqmasin
+    boxSizing: "border-box",
   },
   orText: {
     textAlign: "center",
@@ -1134,6 +1187,7 @@ const styles = {
     gap: 10,
     padding: "0 12px",
     lineHeight: 1.2,
+    boxSizing: "border-box",
   },
   identityBtn: {
     width: "100%",
@@ -1151,6 +1205,7 @@ const styles = {
     gap: 10,
     padding: "0 12px",
     lineHeight: 1.2,
+    boxSizing: "border-box",
   },
   infoBox: {
     background: "#fff8e6",
@@ -1161,6 +1216,8 @@ const styles = {
     lineHeight: 1.4,
     padding: "9px 10px",
     marginBottom: 10,
+    boxSizing: "border-box",
+    width: "100%",
   },
   socialBtnIcon: {
     width: 20,
@@ -1201,6 +1258,7 @@ const styles = {
     background: "#fff",
     padding: 0,
     cursor: "pointer",
+    flexShrink: 0,
   },
   radioDotActive: {
     borderColor: "#0f9fbe",
@@ -1220,6 +1278,8 @@ const styles = {
     background: "#f0fdf4",
     border: "1px solid #bbf7d0",
     padding: 14,
+    boxSizing: "border-box",
+    width: "100%",
   },
   footer: {
     background: "#173a68",
@@ -1230,9 +1290,13 @@ const styles = {
     alignItems: "start",
     gap: 24,
     borderTop: "1px solid #244b80",
+    // ✅ FIX 17: footer o'z kengligidan oshmasin
+    boxSizing: "border-box",
+    width: "100%",
   },
   footerCol: {
-    minHeight: 100,
+    // ✅ FIX 18: minHeight fixed olib tashlandi — kontent uzunligiga qarab o'ssin
+    minHeight: "auto",
   },
   footerTitle: {
     margin: "0 0 12px",
@@ -1248,6 +1312,7 @@ const styles = {
     display: "flex",
     gap: 10,
     marginBottom: 12,
+    flexWrap: "wrap",
   },
   circle: {
     width: 30,
@@ -1259,6 +1324,7 @@ const styles = {
     color: "#d6e2f3",
     fontSize: 13,
     background: "rgba(255,255,255,0.03)",
+    flexShrink: 0,
   },
   footerBtn: {
     border: "1px solid #496790",
@@ -1267,6 +1333,7 @@ const styles = {
     color: "#dbe5f5",
     height: 36,
     padding: "0 14px",
+    boxSizing: "border-box",
+    cursor: "pointer",
   },
 };
- 
